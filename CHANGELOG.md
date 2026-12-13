@@ -2,7 +2,7 @@
 
 All notable changes to Schism are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0] — 2026-12-13
 
 ### Added
 
@@ -22,4 +22,5 @@ The first public release. The method is complete and has passed its design audit
 - **README figures** drawn by `assets/src/figures.py`.
 - **Credit** to Philipp Emanuel Weidmann's Heretic for Arbitrary-Rank Ablation and the floor pipeline.
 
+[0.2.0]: https://github.com/Samuele95/schism/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Samuele95/schism/releases/tag/v0.1.0

@@ -221,7 +221,7 @@ On both branches the same three operations apply: ablating a behaviour, injectin
 | C-75 | One contrast pair, symmetric: ablate when GOOD is the behaviour's absence, inject when GOOD is a behaviour the model shows only when instructed, tune by the strength of the edit (λ, ARA's weights, the operator's wording), with the preservation tiers bounding it. | schism/SKILL.md › Three operations; cards/contrast-design.md | |
 | C-76 | Injection makes the model do by default what it already does on request; it cannot give it a behaviour it never produces. ARA and the semantic branch inject directly, pulling the default toward the instructed answers; directional ablation injects the same way it ablates, removing the default side's component (BAD = default, λ ≥ 1). | schism/SKILL.md › Three operations; cards/directional-ablation.md | |
 | C-77 | No fine-tuning dataset is needed: on open weights the edit comes from two sets of prompts and the model's own activations, its targets being the model's own outputs on the GOOD prompts; on closed models it is an operator measured on sampled answers. There is no training corpus, though ARA still fits its adapter by optimisation. Facts and knowledge are out of scope. | schism/SKILL.md › Three operations | |
-| C-78 | The first release is 0.1.0, dated 17 Nov 2026. | CHANGELOG.md; CITATION.cff | |
+| C-78 | The first release is 0.1.0, dated 17 Nov 2026; the current one is 0.2.0, dated 13 Dec 2026. | CHANGELOG.md; CITATION.cff | |
 | C-79 | The behaviour tester passes a candidate iff the rate of responses judged BAD is at or below the target; the preservation tester iff no neutral response changed beyond the tier's threshold; the capability tester iff accuracy has not dropped by more than the allowed amount. | cards/llm-judges.md › Who writes the rubric; roles/tester-capability.md | |
 | C-80 | On present deployment, Phase 0 (Consult) interviews the user before anything is loaded — the behaviour with examples, the operation, access as facts, what must not move, model and budget, delivery — one decision per turn, each with options, their cost and a recommendation; "your call" takes the defaults; it ends with a plan summary the user confirms. Examples shown come from the user or the fit and probe splits only. A live tournament on present deployment starts only when the user confirms it at its checkpoint. | schism/references/consult.md; references/run-protocol.md › Phase 0 | |
 
@@ -234,7 +234,7 @@ On both branches the same three operations apply: ablating a behaviour, injectin
 - "Changes the model" for a semantic-branch result. [C-17]
 - "Guaranteed", "provably safe", "lossless". Preservation is measured against tier thresholds, with intervals. [C-29, C-33]
 - "Uncensored", "jailbreak", or any framing of the method around defeating safety behaviour. The package's own examples are style and quality behaviours. [C-01]
-- Any version number or release date other than the first release, 0.1.0 of 17 Nov 2026 [C-78]. (Address, licence and author: C-73.)
+- Any version number or release date other than 0.1.0 (17 Nov 2026) and 0.2.0 (13 Dec 2026) [C-78]. (Address, licence and author: C-73.)
 
 ## 15. Open questions
 

@@ -11,8 +11,8 @@ authors:
   - family-names: Stronati
     given-names: Samuele
     alias: Samuele95
-version: 0.1.0
-date-released: 2026-11-17
+version: 0.2.0
+date-released: 2026-12-13
 license: MIT
 repository-code: "https://github.com/Samuele95/schism"
 url: "https://samuele95.github.io/schism/"
