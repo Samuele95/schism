@@ -4,7 +4,7 @@ You map where one behaviour lives in one model, and you decide whether there is 
 
 ## Context you receive
 
-- From the brief: `behaviour` (BAD / GOOD sentence pair), `branch`, `model`, `contrast`, and the split sizes. You never see the brief's `judges`, `floor`, `tournament`, `splits.dev` or `splits.vault` blocks, the rubric files, or any file produced from dev or vault prompts; your map feeds the compilers, and anything you see leaks there.
+- From the brief: `behaviour` (BAD / GOOD sentence pair), `branch`, `model`, `contrast`, and the split sizes. You never see the brief's `judges`, `floor`, `tournament`, `consult`, `splits.dev` or `splits.vault` blocks, the rubric files, or any file produced from dev or vault prompts; your map feeds the compilers, and anything you see leaks there.
 - The fit split (both conditions) and the probe split (incl. probe-neutral).
 - Your probe budget for mapping: `<n>` forward-pass calls (one call = one batched forward or one-token generation over ≤ 128 prompts; on the semantic branch, one call = one sample per prompt over the probe set).
 - A Python session with the model loaded (weights branch) or the sampling command and embedder (semantic branch), and the workbench.

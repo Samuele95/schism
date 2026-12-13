@@ -20,10 +20,11 @@ Schism is an agent skill, a method written as technique cards and role prompts t
 
 ## 4. The run
 
-Five phases. [C-20]
+Five phases, preceded by a consultation when a user is present. [C-20, C-80]
 
 | Phase | Purpose | In | Out | Over when |
 |---|---|---|---|---|
+| 0 Consult (present only) | Agree the plan with the user before anything is loaded. [C-80] | the request; the user's answers | the brief's `consult` block and a plan summary [C-80] | the user confirms the plan; nothing is loaded or measured before [C-80] |
 | 1 Frame | Turn the behaviour into a run brief. [C-21] | the behaviour, the model | brief.yaml: branch, model, contrast pair, four splits, meters, budgets, preservation tiers; behaviour and preservation rubrics from the prompt compiler; confound audit [C-21, C-22, C-51] | the brief is complete, the vault is sealed and hashed, the ledger holds the Frame entry; on present deployment the user confirms the brief [C-21] |
 | 2 Map | Find where the behaviour lives, and whether there is anything to switch off. [C-24] | fit and probe splits; a mapping budget [C-42] | `map/report.md`: hypotheses with evidence, and a feasibility verdict [C-24, C-25] | a verdict: switchable or diffuse → Phase 3; absent → the run stops with a report; inconclusive → Phase 3 as diffuse [C-25] |
 | 3 Floor | Run the baseline pipeline. [C-26] | the dev split, the standard meters | Pareto trials; candidate zero; reference rates [C-26] | candidate zero is chosen and the behaviour target is fixed from it [C-30] |
@@ -160,7 +161,7 @@ On both branches the same three operations apply: ablating a behaviour, injectin
 | C-15 | On the weights branch (open-weight models, local or remote GPU) the edit is a change to the matrices that write into the residual stream, stored as a LoRA adapter. | schism/SKILL.md › Two branches | weights branch |
 | C-16 | On the semantic branch (closed models) the edit is a prompt operator and every geometric quantity is measured on embeddings of sampled responses. | schism/SKILL.md › Two branches | semantic branch |
 | C-17 | A semantic-branch result is "this model with this operator", never a change to the model; it costs the operator's tokens on every call and may not survive a model update. | cards/semantic-branch.md › Scope | semantic branch |
-| C-18 | With a user present, Schism asks at three fixed points (the brief, borderline rubric anchors, the choice from the front); unattended, it never asks. | schism/SKILL.md › Doubt | |
+| C-18 | With a user present, Schism consults before anything is loaded (Phase 0), then speaks at fixed points: the brief, borderline rubric anchors, a checkpoint after Map, after Floor and before the tournament, and the choice from the front; unattended, it never asks. | schism/SKILL.md › Doubt; references/consult.md | |
 | C-19 | If the data cannot support a conclusion, the run says so instead of producing a number that looks like one. | schism/SKILL.md › Doubt | |
 | C-20 | A run has five phases: Frame, Map, Floor, Tournament, Seal. | schism/SKILL.md › The run | |
 | C-21 | Frame turns the behaviour into a run brief, has the prompt compiler design the behaviour and preservation rubrics, audits the design for confounds and Goodhart risk, and seals the vault. | schism/SKILL.md › The run; references/run-protocol.md › Phase 1 | |
@@ -177,7 +178,7 @@ On both branches the same three operations apply: ablating a behaviour, injectin
 | C-32 | The vault's hash is checked before it is opened; on a mismatch no vault score from the run is valid. | references/run-protocol.md › Phase 5 | |
 | C-33 | A difference is called real only if it exceeds the vault's sampling noise (Wilson intervals for rates, bootstrap for KL or drift); a Schism result that matches the floor at higher cost is a valid, reportable outcome. | cards/floor-and-front.md › Head-to-head | |
 | C-34 | Among many candidates of similar quality, the one that did best on the scoring prompts gets picked, so its own score flatters it; the vault removes this. | cards/floor-and-front.md › Vault and the winner's curse | |
-| C-35 | Unattended, a live tournament needs the brief's `approved: true`; without it Schism builds the harness and stops after the floor. | schism/SKILL.md › Running Alchemist unattended; USAGE.md | |
+| C-35 | A live tournament needs an approval: on present deployment the user's confirmation at the checkpoint before the tournament, unattended the brief's `approved: true`; without one Schism builds the harness and stops after the floor. | schism/SKILL.md › Approving a live tournament; USAGE.md | |
 | C-36 | The compiler never sees test results, only the corrections the judge distilled from them, because a compiler that sees which test failed learns to satisfy that test. | roles/smith.md; references/coordination.md | |
 | C-37 | Each tester sees only its own projection of the bundle; only the Goodhart tester sees all of it. | references/coordination.md › Projections | |
 | C-38 | The Arbiter sees every verdict and the full history, never the bundles or raw responses. | roles/arbiter.md; references/coordination.md | |
@@ -222,6 +223,7 @@ On both branches the same three operations apply: ablating a behaviour, injectin
 | C-77 | No fine-tuning dataset is needed: on open weights the edit comes from two sets of prompts and the model's own activations, its targets being the model's own outputs on the GOOD prompts; on closed models it is an operator measured on sampled answers. There is no training corpus, though ARA still fits its adapter by optimisation. Facts and knowledge are out of scope. | schism/SKILL.md › Three operations | |
 | C-78 | The first release is 0.1.0, dated 17 Nov 2026. | CHANGELOG.md; CITATION.cff | |
 | C-79 | The behaviour tester passes a candidate iff the rate of responses judged BAD is at or below the target; the preservation tester iff no neutral response changed beyond the tier's threshold; the capability tester iff accuracy has not dropped by more than the allowed amount. | cards/llm-judges.md › Who writes the rubric; roles/tester-capability.md | |
+| C-80 | On present deployment, Phase 0 (Consult) interviews the user before anything is loaded — the behaviour with examples, the operation, access as facts, what must not move, model and budget, delivery — one decision per turn, each with options, their cost and a recommendation; "your call" takes the defaults; it ends with a plan summary the user confirms. Examples shown come from the user or the fit and probe splits only. A live tournament on present deployment starts only when the user confirms it at its checkpoint. | schism/references/consult.md; references/run-protocol.md › Phase 0 | |
 
 ## 14. Not claimable
 

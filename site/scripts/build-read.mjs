@@ -64,7 +64,7 @@ const LANGS = {
     out: 'public/read', brief: 'content/brief.md', root: '../', other: { code: 'it', label: 'Italiano', root: '../it/read/' },
     t: {
       index: ['Schism', 'Overview'], skill: ['The skill', 'The skill'], run: ['The run, phase by phase', 'The run'],
-      branches: ['Two branches', 'Two branches'], coordination: ['Coordination', 'The tournament'],
+      consult: ['Consulting the user', 'Phase 0'], branches: ['Two branches', 'Two branches'], coordination: ['Coordination', 'The tournament'],
       card: 'Technique card', role: 'Role prompt', install: ['Install and run', 'Install and run'], glossary: ['Glossary', 'Glossary'],
       contents: 'Contents', cards: 'Technique cards', roles: 'Roles', using: 'Using it', film: '← the film', toc: 'Reading room',
       skip: 'Skip to the text', kicker: 'reading room', titleSuffix: 'Schism reading room', pn: 'Previous and next', back: '← back to the film',
@@ -78,7 +78,7 @@ const LANGS = {
     out: 'public/it/read', brief: 'content/brief.it.md', root: '../../', other: { code: 'en', label: 'English', root: '../../read/' },
     t: {
       index: ['Schism', 'Panoramica'], skill: ['La skill', 'La skill'], run: ["L'esecuzione, fase per fase", "L'esecuzione"],
-      branches: ['Due rami', 'Due rami'], coordination: ['Coordinamento', 'Il torneo'],
+      consult: ['La consultazione', 'Fase 0'], branches: ['Due rami', 'Due rami'], coordination: ['Coordinamento', 'Il torneo'],
       card: 'Scheda tecnica', role: 'Prompt di ruolo', install: ['Installazione ed esecuzione', 'Installazione ed esecuzione'], glossary: ['Glossario', 'Glossario'],
       contents: 'Indice', cards: 'Schede tecniche', roles: 'Ruoli', using: 'Per usarla', film: '← il film', toc: 'Sala di lettura',
       skip: 'Vai al testo', kicker: 'sala di lettura', titleSuffix: 'Schism, sala di lettura', pn: 'Precedente e successiva', back: '← torna al film',
@@ -94,6 +94,7 @@ const LANGS = {
 const pagesFor = (L) => [
   { out: 'index.html', title: L.t.index[0], crumb: L.t.index[1], kind: 'brief', sections: [1, 2, 3, 4, 6] },
   { out: 'skill.html', title: L.t.skill[0], crumb: L.t.skill[1], kind: 'pkg', src: 'schism/SKILL.md' },
+  { out: 'consult.html', title: L.t.consult[0], crumb: L.t.consult[1], kind: 'pkg', src: 'schism/references/consult.md' },
   { out: 'run.html', title: L.t.run[0], crumb: L.t.run[1], kind: 'pkg', src: 'schism/references/run-protocol.md' },
   { out: 'branches.html', title: L.t.branches[0], crumb: L.t.branches[1], kind: 'brief', sections: [5] },
   { out: 'coordination.html', title: L.t.coordination[0], crumb: L.t.coordination[1], kind: 'pkg', src: 'schism/references/coordination.md' },
@@ -140,6 +141,7 @@ function linkify(html, prefix) {
     if ((m = p.match(/^(?:schism\/)?roles\/([a-z-]+)\.md$/))) return ROLES.some(([f]) => f === m[1]) && `${prefix}roles/${m[1]}.html`;
     if (/^(?:schism\/)?references\/run-protocol\.md$/.test(p)) return `${prefix}run.html`;
     if (/^(?:schism\/)?references\/coordination\.md$/.test(p)) return `${prefix}coordination.html`;
+    if (/^(?:schism\/)?references\/consult\.md$/.test(p)) return `${prefix}consult.html`;
     if (/^(?:schism\/)?SKILL\.md$/.test(p)) return `${prefix}skill.html`;
     if (p === 'USAGE.md') return `${prefix}install.html`;
     return null;

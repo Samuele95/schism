@@ -20,10 +20,11 @@ Schism è una skill per agenti, cioè un metodo scritto in forma di schede tecni
 
 ## 4. L'esecuzione
 
-Cinque fasi. [C-20]
+Cinque fasi, precedute da una consultazione quando l'utente è presente. [C-20, C-80]
 
 | Fase | Scopo | Ingresso | Uscita | Finisce quando |
 |---|---|---|---|---|
+| 0 Consultazione (solo con l'utente presente) | Concordare il piano con l'utente prima di caricare qualsiasi cosa. [C-80] | la richiesta; le risposte dell'utente | il blocco `consult` del brief e un riepilogo del piano [C-80] | l'utente conferma il piano; prima non si carica né si misura nulla [C-80] |
 | 1 Impostazione | Trasformare il comportamento in un brief di esecuzione. [C-21] | il comportamento, il modello | brief.yaml: ramo, modello, coppia di contrasto, quattro split, misuratori, budget, livelli di conservazione; le rubriche di comportamento e di conservazione dal compilatore di prompt; la verifica dei fattori confondenti [C-21, C-22, C-51] | il brief è completo, il caveau è sigillato e se ne è calcolato l'hash, il registro contiene la voce dell'Impostazione; se l'utente è presente, è lui a confermare il brief [C-21] |
 | 2 Mappa | Trovare dove vive il comportamento, e se c'è qualcosa da spegnere. [C-24] | gli split di fit e di probe; un budget per la mappatura [C-42] | `map/report.md`: ipotesi con le loro prove e un verdetto di fattibilità [C-24, C-25] | c'è un verdetto: commutabile o diffuso → Fase 3; assente → l'esecuzione si ferma con un report; non conclusivo → Fase 3, come diffuso [C-25] |
 | 3 Base | Eseguire la pipeline di riferimento. [C-26] | lo split dev, i misuratori standard | prove sul fronte di Pareto; il candidato zero; i tassi di riferimento [C-26] | il candidato zero è scelto e l'obiettivo di comportamento è fissato a partire da esso [C-30] |

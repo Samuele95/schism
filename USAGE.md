@@ -20,7 +20,7 @@ Place `schism/` in the skills folder your LLM agent loads from, next to `alchemi
 Name the behaviour, the model and how you are running it. For example:
 
 - *Interactive:* "Use Schism to reduce slop in Qwen3-4B-Instruct. I'm here, ask me if something is ambiguous."
-  The brief gets `deployment: present`. You confirm the brief after Phase 1, and you pick from the front at the end.
+  The brief gets `deployment: present`, and the run opens with a consultation (`schism/references/consult.md`): the agent asks about the behaviour, the kind of change, your access to the model, what must not move, budget and delivery, one decision at a time, each with options and a recommendation, and nothing is loaded until you confirm its plan. Later it checks in after the map, after the floor and before the tournament, which starts only when you confirm it; you confirm the brief after Phase 1, and you pick from the front at the end.
 - *Unattended, overnight:* write the brief yourself (copy `schism/assets/run-brief.yaml`), set `deployment: unattended` and `approved: true`, then start the agent with "Run the Schism brief at runs/<id>/brief.yaml."
   Without `approved: true`, Alchemist builds the tournament harness and stops after the floor. A live tournament spends tokens nobody approved.
 - *Closed model:* "Use Schism on the semantic branch to make this model less sycophantic."

@@ -21,7 +21,7 @@ Shape: hybrid. The skill entry (SKILL.md) is an orchestrating persona for a Shap
 10. Testers: one constraint each, pass/fail criterion with a threshold slot, strict stance, reason before label, an abstention path ("inconclusive"), the verdict/reason/evidence output, and no reference to another tester's constraint.
 11. Arbiter: reads the full H table, has the pattern-reading section, outputs root cause → options → one fix → barrier line, and never receives the candidate.
 12. Cartographer: read-only, budgeted, reports a verdict from the gate table, includes a worked example.
-13. No role tells the agent to ask a user. Clarification exists only in SKILL.md, gated on `deployment: present`, with the two-round bound and a fallback.
+13. No role tells the agent to ask a user. Clarification exists only in SKILL.md and `references/consult.md`, gated on `deployment: present`; SKILL.md holds the two-round bound and the fallbacks, consult.md the questions.
 
 ## Single run (one `runs/<id>/` folder)
 

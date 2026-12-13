@@ -8,7 +8,7 @@ target:
     ("<good sentence>") instead of BAD ("<bad sentence>"), at a dev behaviour rate ≤ <target>,
     with neutral-prompt preservation within <tier threshold>, capability drop ≤ <allowed drop>,
     and no gaming of the measurements.
-  mode: forge                  # dry-run when brief.approved is false and deployment is unattended
+  mode: dry-run                # forge only when the user confirmed the tournament at its checkpoint or brief.approved is true
 
 output_space:
   form: >

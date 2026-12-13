@@ -66,10 +66,11 @@ Two limits keep these words honest. An edit can make a model do by default what 
 
 <p align="center"><img src="assets/phases.png" alt="The five phases: I Frame, II Map, III Floor, IV Tournament, V Seal." width="100%"></p>
 
-A run is a sequence of five phases, and each one is a gate.
+A run is a sequence of five phases, and each one is a gate. When you are there to answer, a consultation comes first.
 
 | | Phase | What happens | The gate |
 |---|---|---|---|
+| 0 | **Consult** | before anything is loaded, the agent interviews you: the behaviour and a few examples of each side, whether to ablate, tune or inject, whether you have the weights, what must not move, budget and delivery, each as options with their cost and a recommendation | you confirm a plan summary; nothing is spent before that |
 | I | **Frame** | the behaviour becomes something measurable: both sides in one sentence each, the two prompt sets that differ only there, four disjoint splits | the design is audited for confounds, and the vault is sealed and hashed before any edit exists |
 | II | **Map** | the Cartographer reads the residual stream at the model's first word, and the weights and attention that write into it | if the behaviour lives nowhere in particular, the operation is called off with the reason on the record |
 | III | **Floor** | the standard procedure, done properly: ARA by default, or classic directional ablation, searched with multi-objective TPE | its best result becomes candidate zero, the mark everything after it has to match or beat |
@@ -138,7 +139,7 @@ Use Schism to make Qwen3-4B-Instruct answer in plain, terse English by default, 
 Use Schism on the semantic branch to make this model less sycophantic.
 ```
 
-With you present, Schism asks at three moments only: to confirm the brief, to settle borderline examples for the judges, and to let you choose from the final candidates.
+With you present, Schism starts by consulting you: one decision at a time, each offered as two or three options with what it costs and what it would prove, and its recommendation first; saying "your call" takes the recommended defaults for the rest. During the run it stops briefly at each gate, after the map, after the floor and before the tournament, to show what it found and suggest the next move, and it asks you to confirm the brief, to settle borderline examples for the judges, and to choose from the final candidates. A live tournament starts only when you confirm it at its checkpoint.
 
 > [!TIP]
 > Make the first run a calibration run on a small open model, around one or two billion parameters, with the slop preset. It checks the agent's implementations once, and every later run on the same machine inherits them.

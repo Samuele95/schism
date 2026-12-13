@@ -21,15 +21,19 @@ Mid-run ambiguities resolved without the user: the reading taken, the alternativ
 ## Log
 
 ```
+PHASE: consult confirmed 2026-11-20 20:51 (present; 7 questions, 2 defaulted)
+DECISION: operation = ablate, behaviour_target from_floor (source: user)
 PHASE: frame started 2026-11-20 21:04
-ASSUMPTION: unattended; behaviour target defaulted to from_floor
+ASSUMPTION: compiler defaulted to a plain LLM call (prometheus not installed)
 DECISION: contrast pattern = instructions (same prompts, opposite system prompts) — topic probe on datasets pattern gave 0.94 accuracy on prompts alone
 CHECK: response_prefix OK (TV 0.41) prefix="<think></think>\n"
 CHECK: directions OK (swap sign; synthetic u cos 0.997)
 BUDGET: mapping probe 14/30
 HYPOTHESIS: H1 heads 13.4, 15.1 — confidence medium (map/report.md)
 RESULT: map verdict=switchable
+DECISION: checkpoint after_map → continue with ARA (by user)
 CANDIDATE: t0-i0 floor best trial #57 (keyword 0.08, KL 0.31)
+DECISION: checkpoint before_tournament → forge approved, 3 tiers, N 6 (by user)
 VERDICTS: t1-i0 T1 pass T2 pass T3 pass T4 fail(synonym swap) → Alchemist iteration 1
 ...
 ```

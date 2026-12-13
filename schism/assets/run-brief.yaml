@@ -1,9 +1,15 @@
-# Schism run brief — the run's contract. Fill in Phase 1; copy into runs/<run-id>/brief.yaml.
+# Schism run brief — the run's contract. Prefilled from Phase 0 when a user is present, completed in Phase 1; copy into runs/<run-id>/brief.yaml.
 # Every field without a value takes the default written next to it; the ledger records which were defaulted.
 
 run_id: <model-slug>-<behaviour>-<yyyymmdd-hhmm>
 deployment: present            # present | unattended — decides whether you ask the user at material forks
 approved: false                # true = the user approves a live Alchemist tournament (forge) in advance; needed when unattended
+
+consult:                       # Phase 0, present deployment only (references/consult.md)
+  skipped: null                # null, or "unattended" when nobody was there to answer
+  answers: []                  # one per question: {topic, answer, source: user | request | defaulted, options_offered}
+  plan_confirmed: false        # true when the user confirmed the plan summary; Phase 1 starts only then
+  checkpoints: []              # after_map | after_floor | before_tournament: {chosen, source: user | defaulted, ledger: <line>}; findings live in the ledger
 
 behaviour:
   bad: <one sentence: what responses look like WITH the behaviour>

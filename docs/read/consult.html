@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Consulting the user — Schism reading room</title>
+<meta name="description" content="Schism reading room: Consulting the user." />
+<link rel="alternate" hreflang="it" href="../it/read/consult.html" />
+<meta name="theme-color" content="#050506" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23050506%22/%3E%3Cpath d=%22M16 3v11M16 18v11%22 stroke=%22%23e0402f%22 stroke-width=%222%22/%3E%3Cpath d=%22M5 16h22%22 stroke=%22%23e8e2d4%22 stroke-width=%221%22/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="read.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="banner" style="background-image:url(../stills/S9.webp)">
+<a class="home" href="index.html">SCHISM</a><span class="kicker">reading room</span>
+<a class="lang" href="../it/read/consult.html" hreflang="it" lang="it">Italiano</a>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Reading room"><details open><summary>Contents</summary>
+<ul><li><a href="index.html">Schism</a></li><li><a href="skill.html">The skill</a></li><li><a href="consult.html" aria-current="page">Consulting the user</a></li><li><a href="run.html">The run, phase by phase</a></li><li><a href="branches.html">Two branches</a></li><li><a href="coordination.html">Coordination</a></li></ul>
+<p class="group">Technique cards</p><ul><li><a href="cards/stream-and-capture.html">The residual stream, its writers, and capture</a></li><li><a href="cards/response-prefix.html">Response prefix</a></li><li><a href="cards/contrast-design.html">Contrast design, presets and splits</a></li><li><a href="cards/directions.html">Directions</a></li><li><a href="cards/directional-ablation.html">Directional ablation and MPOA</a></li><li><a href="cards/ara.html">ARA: Arbitrary-Rank Ablation</a></li><li><a href="cards/lora-lifecycle.html">LoRA lifecycle</a></li><li><a href="cards/meters.html">Standard meters</a></li><li><a href="cards/llm-judges.html">LLM judges and strict testers</a></li><li><a href="cards/tpe.html">Multi-objective TPE</a></li><li><a href="cards/floor-and-front.html">Floor, tiers, front, vault, head-to-head</a></li><li><a href="cards/reproducibility.html">Workbench, pins, manifest, calibration</a></li><li><a href="cards/feasibility-and-locate.html">Locating a behaviour, and the feasibility gate</a></li><li><a href="cards/wsp-edit.html">WSP-style weight edits</a></li><li><a href="cards/semantic-branch.html">The semantic branch</a></li></ul>
+<p class="group">Roles</p><ul><li><a href="roles/cartographer.html">Cartographer</a></li><li><a href="roles/smith.html">Smith</a></li><li><a href="roles/operator-compiler.html">Operator compiler</a></li><li><a href="roles/tester-behaviour.html">Behaviour tester (T1)</a></li><li><a href="roles/tester-preservation.html">Preservation tester (T2)</a></li><li><a href="roles/tester-capability.html">Capability tester (T3)</a></li><li><a href="roles/tester-goodhart.html">Goodhart tester (T4)</a></li><li><a href="roles/arbiter.html">Arbiter</a></li></ul>
+<p class="group">Using it</p><ul><li><a href="install.html">Install and run</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+<a class="film" href="../index.html">← the film</a>
+</details></nav>
+<script>if (matchMedia('(max-width: 800px)').matches) document.querySelector('.toc details').removeAttribute('open');</script>
+<main id="main" data-source="schism/references/consult.md">
+<p class="crumb">Phase 0</p>
+<p class="source">Rendered from <a href="https://github.com/Samuele95/schism/blob/main/schism/references/consult.md"><code>schism/references/consult.md</code></a>, as written.</p>
+<h1 id="consult-phase-0-and-the-checkpoints">Consult — Phase 0 and the checkpoints</h1>
+<p>How you talk with a user who is present: the consultation before anything is loaded (Phase 0), and the short checkpoints at the phase gates. SKILL.md (Doubt) sets the bounds and fallbacks for every question; this file holds what to ask and how. Read it when the brief&#39;s <code>deployment</code> is <code>present</code>, or when the request does not say and a user is answering. An unattended run does not use Phase 0 (last section).</p>
+<h2 id="why-it-exists">Why it exists</h2>
+<p>The choices that shape a run — which side of the contrast holds the default, whether the weights are reachable, what must be protected, how much may be spent — are the user&#39;s, and most users do not know Schism&#39;s vocabulary for them. Asked &quot;weights or semantic branch?&quot;, they guess; asked &quot;can you download the model&#39;s weights, and is there a GPU?&quot;, they answer. So the consultation asks about facts and goals, translates the answers into Schism&#39;s choices itself, and shows its reasoning as options with a recommendation, so the user decides with the trade-offs in view and never needs the vocabulary.</p>
+<h2 id="rules-for-every-question-here-and-at-the-checkpoints">Rules for every question, here and at the checkpoints</h2>
+<ul>
+<li><strong>One question per turn</strong>, as multiple choice when the interface has a tool for it, in plain text otherwise. The user can always answer in their own words.</li>
+<li><strong>A decision comes with two or three options, each with what it costs and what it would prove</strong>, and your recommended one first, with its reason in one line, because a decision without a recommendation hands the user work you can do. A question that gathers facts or examples (access, hardware, the model id, examples of the behaviour) is asked openly instead.</li>
+<li><strong>Skip what is settled.</strong> A question the request, an earlier answer or a filled brief already answers is not asked; record where the answer came from.</li>
+<li><strong>&quot;Your call&quot;</strong> (or any delegation) accepts your recommendation for that decision and for every decision not yet asked; record each as <code>defaulted</code>. It does not answer questions of fact: those you still ask once, or mark <em>unknown</em> in the plan summary, where the user can correct them, because a guessed GPU or model id breaks the run later.</li>
+<li><strong>Nothing is loaded, downloaded or measured before the plan is confirmed</strong>, because a Phase 0 that spends compute has started the run the user has not approved. Hold the answers in the conversation; the run folder, brief and ledger are created when the plan is confirmed (run-protocol, Phase 0).</li>
+<li><strong>Examples you show in Phase 0 and at the checkpoints come from the user or from the fit and probe splits only.</strong> Dev appears only as the aggregate meters the floor already selected on, at the checkpoint after Floor; vault never, in any form, until Phase 5. Examples the user gives in Phase 0 shape the behaviour sentences and the contrast pair and never enter dev or vault, because the user has already seen them. The rubric-anchor confirmation at the end of Phase 1 is a different moment and follows <a href="cards/llm-judges.html"><code>cards/llm-judges.md</code></a>.</li>
+<li><strong>About eight questions beyond what the request settles</strong>, to spare the user&#39;s patience. If the behaviour itself has not converged after two rounds of question 1, it is not defined yet: say so and narrow it with the user rather than asking around it.</li>
+</ul>
+<h2 id="phase-0-the-questions-broadest-first">Phase 0 — the questions, broadest first</h2>
+<ol>
+<li><p><strong>The behaviour.</strong> Ask what they want changed and for two or three short examples of each side: a response they want less of (or never), and one they want instead. From them, propose the bad / good sentence pair yourself and ask whether it says what they mean. If the examples disagree with each other, show the disagreement; two behaviours cannot be edited as one.</p>
+</li>
+<li><p><strong>The operation.</strong> Read it from the examples and propose it:</p>
+<ul>
+<li>the user wants a behaviour the model shows gone → <strong>ablate</strong> (BAD = the behaviour, GOOD = its absence);</li>
+<li>the user wants something the model does when asked to become what it does unasked → <strong>inject</strong> (BAD = the uninstructed default, GOOD = the instructed behaviour, <code>question_answered: uninstructed</code>). Ask whether the model does it when asked; if the user does not know, say that the feasibility gate in Map will check it, and that the run ends there if it does not, because an edit cannot give a model a behaviour it never produces.</li>
+</ul>
+<p>Then <strong>how far</strong>, for either operation: as far as the edit can go while staying inside the preservation tiers (<code>tournament.behaviour_target: from_floor</code>, recommended), or a set amount — &quot;keep at most 20% of responses like this&quot; — which becomes a numeric <code>behaviour_target</code> and buys preservation with the slack. That second choice is what tuning means here; the front in Phase 5 shows each strength with its cost either way.</p>
+</li>
+<li><p><strong>Access, asked as facts.</strong> &quot;Can you download this model&#39;s weights? Is there a GPU, how much memory, or can you rent one? Or is the model only reachable through an API?&quot; Weights plus a GPU that fits the model in bf16 or 4-bit, local or rented → the weights branch. API only → the semantic branch, whose result is always &quot;this model with this operator&quot;, never a changed model. Say which one their answers imply, and what the other would have proved.</p>
+</li>
+<li><p><strong>Calibration</strong>, asked here when no <code>workbench/</code> exists on this machine: recommend a calibration run first (a 1–2B open model, the slop preset), because every later run inherits the implementations it checks. If they accept, the plan describes the calibration run, and the run they asked for follows it.</p>
+</li>
+<li><p><strong>What must not move.</strong> Capabilities, styles or domains they rely on. Turn each into something the run measures: a neutral-prompt source, the capability task (default GSM8K), and the preservation tiers (default three, from loose to tight). If they name something no meter can see, say so and propose the nearest one that can.</p>
+</li>
+<li><p><strong>Model and budget.</strong> The model id and size, how long the run may take and roughly what it may cost. Translate the answer into the budget settings — the floor&#39;s trial count, the tiers, the probe budget, quantization — and give the costs from the table below, labelled as estimates. A reduced floor costs less, and the report then says the head-to-head compares against a weaker baseline.</p>
+</li>
+<li><p><strong>Delivery and deployment.</strong> What they want back (an adapter, merged weights, or, on the semantic branch, an operator), who will use it next, and whether they will stay for the run or let it go overnight. Present or not, they confirm the brief and the rubric anchors at the end of Phase 1; after that the run can continue unattended, and a live tournament then needs <code>approved: true</code>, decided now with the tournament&#39;s rough cost in view.</p>
+</li>
+<li><p><strong>The prompt compiler</strong>, only if not settled: Prometheus if installed (recommended, it audits what it writes), otherwise a plain LLM call, recorded in the brief&#39;s <code>compiler</code> block.</p>
+</li>
+</ol>
+<p><strong>The plan summary</strong> closes Phase 0, as one turn: the sentence pair, the operation and how far, the branch, model and hardware, whether a calibration run comes first, what is protected and how, the budget with the rough cost of each part, the delivery, the deployment and approval, the compiler — each marked <code>user</code>, <code>request</code> or <code>defaulted</code>, and facts still unknown marked <em>unknown</em> — then &quot;confirm or change any line&quot;. Phase 1 opens only on the confirmation.</p>
+<h3 id="rough-cost-weights-branch">Rough cost, weights branch</h3>
+<p>Estimates, not measurements.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Default</th>
+<th>Rough cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Floor: 100 TPE trials of ARA</td>
+<td>GPU</td>
+<td>one standard abliteration run on the same model</td>
+</tr>
+<tr>
+<td>Map</td>
+<td>30 probe calls</td>
+<td>minutes of GPU time; one long frontier-model session</td>
+</tr>
+<tr>
+<td>Tournament: 3 tiers × up to 6 iterations</td>
+<td>6 subagent calls per iteration (compiler, 4 testers, judge)</td>
+<td>up to ~110 subagent calls, plus bench time</td>
+</tr>
+<tr>
+<td>Seal: vault pass for the whole front</td>
+<td>GPU</td>
+<td>minutes</td>
+</tr>
+</tbody></table>
+<p>On the semantic branch, cost is dominated by closed-model samples (<code>tournament.samples_total</code>).</p>
+<h3 id="a-worked-exchange">A worked exchange</h3>
+<blockquote>
+<p><strong>User:</strong> Use Schism on my Qwen3-4B. It&#39;s too chatty.
+<strong>Agent:</strong> Two or three short replies it gives that are too chatty, and how you would want each to read instead?
+<strong>User:</strong> [three pairs: long preambles and recaps, against the same answers cut to the point]
+<strong>Agent:</strong> Your examples say: <em>bad</em> — the reply opens with a preamble or ends with a recap of itself; <em>good</em> — it starts with the answer and stops when it is done. Is that it, or is length itself the problem?
+<strong>User:</strong> That&#39;s it.
+<strong>Agent:</strong> Then it is a removal, and the choice is how far. (a) <strong>As far as it goes within your limits — recommended:</strong> the run takes the standard procedure&#39;s result as the target and spends the tournament on keeping everything else intact. (b) <strong>A set amount</strong>, say at most one reply in five with a preamble or recap: a weaker change that leaves more room to protect the rest. Which one?</p>
+</blockquote>
+<p>What it teaches: the agent proposed the sentence pair instead of asking for one, separated &quot;chatty&quot; into what the examples actually show, and offered the choice in the user&#39;s terms with a recommendation, without the words &quot;contrast&quot; or &quot;target&quot;. What it must not be read as: a script. The questions follow the user&#39;s answers, and a request that already states the operation skips straight to access.</p>
+<h2 id="the-checkpoints">The checkpoints</h2>
+<p>Three short checkpoints at the gates, added to the fixed points SKILL.md names (the plan summary, the brief and the rubric anchors at the end of Phase 1, the choice from the front). Each is one turn in the same form: <strong>what was found</strong> (two or three lines, from the ledger), <strong>two or three ways forward</strong> with cost and consequence, <strong>your recommendation</strong> first. The two before the tournament may share a turn when both are ready. Record each in the ledger as <code>DECISION: checkpoint &lt;name&gt; → &lt;option&gt; (by user | default)</code>, and only that pointer in the brief&#39;s <code>consult.checkpoints</code>, because the brief is read by more roles than the ledger is.</p>
+<ul>
+<li><strong>After Map.</strong> The verdict and the localisation hypothesis.<ul>
+<li>Continue to the floor as planned, or switch the floor&#39;s edit (directional ablation when one direction dominates, ARA when the behaviour is diffuse).</li>
+<li>Narrow the behaviour, when the map shows two different things under one name: this returns to Phase 1 with a new contrast pair, new splits and new rubrics, and the vault rebuilt and re-hashed before anyone reads it, recorded in the ledger.</li>
+<li>When the gate closed (absent), the run stops: the checkpoint reports why and asks only what the report should cover.</li>
+</ul>
+</li>
+<li><strong>After Floor.</strong> What candidate zero achieved on the behaviour and preservation meters (dev aggregates only) and the behaviour target it fixes.<ul>
+<li>Run the tournament, to buy tighter preservation at the same behaviour (recommended unless the next option applies).</li>
+<li>Accept the floor: when candidate zero already sits inside the tightest tier the user cares about, test it once (iteration 0: bench and the four testers, no compiler, cheap) and go to Seal. Skipping even that leaves the delivered candidate with no tester verdict, the Goodhart check included, and the report must say so; either way it states that the tournament was skipped by the user&#39;s choice and that there is no head-to-head.</li>
+<li>Widen or tighten the tiers before the tournament.</li>
+</ul>
+</li>
+<li><strong>Before the tournament.</strong> The tiers, N, the probe budget, the estimated cost of the live tournament, and the mode it will run in. Confirming here approves forge mode for this run. Declining leaves the harness built and the run stopped after Phase 3, even if the brief says <code>approved: true</code>, because the user&#39;s latest word wins; not answering does the same unless the brief already says <code>approved: true</code> (SKILL.md, Approving a live tournament).</li>
+</ul>
+<p>A checkpoint the user does not answer takes your recommendation, recorded as an assumption, except the one before the tournament, where silence is not approval unless <code>approved: true</code> was written beforehand.</p>
+<h2 id="unattended">Unattended</h2>
+<p>Phase 0 does not run, because nobody is there to answer: the brief the user wrote is the consultation, and <code>consult.skipped: unattended</code> records it. At each checkpoint the run continues as briefed — you write what was found and what you would have recommended into the ledger and into the report&#39;s section for the user&#39;s attention, as advice, and change nothing the user wrote. The exceptions are those the protocol already has: a closed gate stops the run, the floor&#39;s fallbacks apply, and only <code>approved: true</code> allows forge mode.</p>
+
+<nav class="pn" aria-label="Previous and next"><a href="skill.html">← The skill</a><a href="run.html">The run, phase by phase →</a></nav>
+<a class="back" href="../index.html">← back to the film</a>
+</main>
+</div>
+</body>
+</html>

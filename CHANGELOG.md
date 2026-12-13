@@ -6,6 +6,7 @@ All notable changes to Schism are recorded here. The format follows [Keep a Chan
 
 ### Added
 
+- **Phase 0, Consult**, for runs with a user present (`schism/references/consult.md`): before anything is loaded, the agent interviews the user about the behaviour and its examples, the operation (ablate, tune or inject), their access to the model, what must not move, budget and delivery, one decision per turn with options, their cost and a recommendation, and closes with a plan summary the user confirms. Three checkpoints follow during the run, after Map, after Floor and before the tournament; on present deployment a live tournament now starts only when the user confirms it there. The brief gains a `consult` block, kept away from the Cartographer and the compilers.
 - **An Italian edition of the website** at `/it/`: the film with its copy translated, and a reading room whose own pages are translated from `site/content/brief.it.md` while the package files are rendered in English, as written. A language link sits in the corner of every page.
 
 ## [0.1.0] — 2026-11-17
