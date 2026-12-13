@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Schism — decidi che cosa il tuo modello smette di fare, o comincia</title>
+    <meta name="description" content="Schism inietta, regola o asporta un comportamento di un modello linguistico — piaggeria, slop, ripetizioni —, lascia il resto com'era e dimostra l'una e l'altra cosa." />
+    <meta name="theme-color" content="#050506" />
+    <meta property="og:title" content="Schism" />
+    <meta property="og:description" content="Inietta, regola o asporta un comportamento di un modello linguistico, nei suoi pesi e nelle sue rappresentazioni. Dimostra che il resto ha tenuto." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="../stills/S9.webp" />
+    <link rel="alternate" hreflang="en" href="https://samuele95.github.io/schism/" />
+    <link rel="alternate" hreflang="it" href="https://samuele95.github.io/schism/it/" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23050506%22/%3E%3Cpath d=%22M16 3v11M16 18v11%22 stroke=%22%23e0402f%22 stroke-width=%222%22/%3E%3Cpath d=%22M5 16h22%22 stroke=%22%23e8e2d4%22 stroke-width=%221%22/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <nav class="phases" id="phases" aria-hidden="true">
+      <span data-phase="1">I</span><span data-phase="2">II</span><span data-phase="3">III</span><span data-phase="4">IV</span><span data-phase="5">V</span>
+    </nav>
+
+    <a class="skip" href="read/index.html">Salta il film — leggi il metodo</a>
+    <a class="lang" href="../index.html" hreflang="en" lang="en">English</a>
+
+    <div id="scenes">
+      <!-- S1 -->
+      <section class="scene" id="s1" data-start="0" data-end="8" aria-label="Il titolo">
+        <img class="still" src="../stills/S1.webp" alt="La parola SCHISM in capitali incise sopra colonne cadenti di glifi verdi." loading="lazy" />
+        <header class="title-block" data-t="0,4">
+          <h1 class="title">SCHISM</h1>
+          <p class="sub" data-lore="L-1"><span lang="grc">σχίσμα</span> — una fenditura, una divisione</p>
+        </header>
+        <a class="read" href="read/index.html" data-t="0,7">leggi: panoramica →</a>
+      </section>
+
+      <!-- S2 -->
+      <section class="scene" id="s2" data-start="8" data-end="22" aria-label="La materia">
+        <img class="still" src="../stills/S2.webp" alt="Un'ampia matrice di pesi in cifre verdi tra parentesi incise." loading="lazy" />
+        <p class="line" data-t="11,20" data-claim="C-01">Un solo insieme di pesi. Più di una personalità.<br /><em>L'adulatore. Il prolisso. Quello che gira in tondo.</em></p>
+        <pre class="readout" data-t="14,20"><span data-claim="C-01">&gt; slop · piaggeria · prolissità · umorismo · tono · ripetizioni</span></pre>
+        <a class="read" href="read/index.html" data-t="11,20">leggi: panoramica →</a>
+      </section>
+
+      <!-- S3 -->
+      <section class="scene" id="s3" data-start="22" data-end="34" aria-label="La promessa">
+        <img class="still" src="../stills/S3.webp" alt="Una vasta nuvola di punti chiari: un disco piatto da cui si leva un pennacchio." loading="lazy" />
+        <p class="line" data-t="25,33" data-claim="C-05 C-75">Schism ne recide una,<br />ne abbassa un'altra, o ne insedia una nuova.<br /><em>Tutto il resto rimane com'era — e lo dimostra, insieme al cambiamento.</em></p>
+        <pre class="readout" data-t="27,33"><span data-claim="C-75">&gt; asportare · regolare · iniettare</span>
+<span data-claim="C-02 C-15">&gt; pesi · rappresentazioni</span></pre>
+        <a class="read" href="read/index.html" data-t="25,33">leggi: panoramica →</a>
+      </section>
+
+      <!-- S4 -->
+      <section class="scene" id="s4" data-start="34" data-end="44" aria-label="Che cosa torna indietro">
+        <img class="still" src="../stills/S4.webp" alt="Lo spazio di punti con un terminale verde che elenca tre file." loading="lazy" />
+        <p class="line" data-t="35,43" data-claim="C-65 C-12">Ogni operazione resta agli atti.</p>
+        <pre class="readout" data-t="36,43"><span data-claim="C-66">&gt; seal/report.md        l'esito, nella prima frase</span>
+<span data-claim="C-31 C-54">&gt; exports/&lt;candidate&gt;/  la modifica, in una cartella nuova</span>
+<span data-claim="C-12">&gt; ledger.md            tutto ciò che è stato fatto, in ordine</span></pre>
+        <a class="read" href="read/index.html#what-comes-back" data-t="35,43">leggi: che cosa restituisce un'esecuzione →</a>
+      </section>
+
+      <!-- S5 -->
+      <section class="scene" id="s5" data-start="44" data-end="58" aria-label="Due rami">
+        <img class="still" src="../stills/S5.webp" alt="Due rami ai lati di un velo di fili: una matrice di pesi W verde con un piccolo adattatore rosso accanto; oltre il velo, un cubo scuro e sigillato in cui entra testo rosso e da cui esce una nuvola di risposte, in parte rossa." loading="lazy" />
+        <p class="line" data-t="45,49.5" data-claim="C-15 C-02">Pesi aperti: si modificano le matrici,<br /><em>a partire dalle rappresentazioni interne.</em></p>
+        <p class="line" data-t="49.5,54" data-claim="C-16">Modelli chiusi: nessuna lama raggiunge i pesi.<br /><em>L'incisione si fa nel linguaggio, con un operatore misurato sulla geometria delle sue risposte.</em></p>
+        <p class="line" data-t="54,57.5" data-claim="C-17">Il modello non cambia mai.<br /><em>Si muovono soltanto le sue risposte, sotto questo operatore.</em></p>
+        <p class="lore" data-t="46,57" data-lore="L-3">Si tramanda che alcuni ascoltassero Pitagora da dietro un velo, senza mai vederlo.</p>
+        <a class="read" href="read/branches.html" data-t="45,57.5">leggi: due rami →</a>
+      </section>
+
+      <!-- S6 -->
+      <section class="scene" id="s6" data-start="58" data-end="70" aria-label="Fase uno, Impostazione">
+        <img class="still" src="../stills/S6.webp" alt="Una Y incisa attraverso il disco e il pennacchio; accanto, una piccola sfera sigillata in rosso." loading="lazy" />
+        <h2 class="rubric" data-t="58,69.5">I · Impostazione</h2>
+        <p class="line" data-t="59,62.5" data-claim="C-22 C-75">Nomina la personalità che vuoi togliere,<br />o quella che vuoi al suo posto.<br /><em>Mostrala. Poi mostra l'altro lato.</em></p>
+        <p class="line" data-t="62.5,65.5" data-claim="C-51">Scegli i prompt<br /><em>e avrai già definito che cosa verrà tagliato.</em></p>
+        <p class="line" data-t="65.5,69.5" data-claim="C-08 C-09 C-21">Metti da parte un campione e sigillalo<br /><em>prima di toccare qualsiasi cosa.</em></p>
+        <p class="lore" data-t="60,69" data-lore="L-4">La lettera samia: un solo tronco, due vie.</p>
+        <p class="read" data-t="59,69.5">leggi: <a href="read/run.html#phase-1-frame">fase I</a> · <a href="read/cards/contrast-design.html">il contrasto</a> →</p>
+      </section>
+
+      <!-- S7 -->
+      <section class="scene" id="s7" data-start="70" data-end="90" aria-label="Fase due, Mappa">
+        <img class="still" src="../stills/S7.webp" alt="Tre anelli incisi intorno allo spazio; un asse rosso passa per due medie segnate." loading="lazy" />
+        <h2 class="rubric" data-t="70,89.5">II · Mappa</h2>
+        <p class="line" data-t="72,78" data-claim="C-24">Trovalo.<br /><em>Traccia la mappa di dove vive dentro il modello.</em></p>
+        <p class="line" data-t="78,84.5" data-claim="C-25">Se non vive da nessuna parte,<br /><em>l'operazione viene annullata, e il registro dice perché.</em></p>
+        <pre class="readout" data-t="72,88"><span data-claim="C-59 C-08">&gt; cattura   token di decisione · split di fit</span>
+<span data-claim="C-46">&gt; medie     μ_bad · μ_good   per strato</span>
+<span data-claim="C-46">&gt; asse      r̂ = normalize(μ_bad − μ_good)</span>
+<span data-claim="C-24">&gt; lettura   promuove · sopprime</span>
+<span data-claim="C-25">&gt; verdetto  commutabile</span></pre>
+        <p class="lore" data-t="74,88" data-lore="L-5">La sfera armillare: uno scheletro di cerchi massimi, diviso in gradi.</p>
+        <a class="read" href="read/cards/feasibility-and-locate.html" data-t="72,88">leggi: localizzare un comportamento →</a>
+      </section>
+
+      <!-- S8 -->
+      <section class="scene" id="s8" data-start="90" data-end="98" aria-label="Fase tre, Base">
+        <img class="still" src="../stills/S8.webp" alt="Un anello inciso e tratteggiato scende lungo l'asse rosso attraverso il pennacchio, verso il disco." loading="lazy" />
+        <h2 class="rubric" data-t="90,97.8">III · Base</h2>
+        <p class="line" data-t="90.5,94.5" data-claim="C-26">Prima viene la procedura standard, cercata come si deve.<br /><em>Il suo risultato migliore è il candidato zero.</em></p>
+        <p class="line" data-t="94.5,97.8" data-claim="C-27">Fissa il segno.<br /><em>Schism parte da lì e può soltanto eguagliarlo o andare&nbsp;oltre.</em></p>
+        <pre class="readout" data-t="93,97.8"><span data-claim="C-26">&gt; base      candidato zero</span></pre>
+        <a class="read" href="read/cards/floor-and-front.html" data-t="90.5,97.8">leggi: la base →</a>
+      </section>
+
+      <!-- S9 -->
+      <section class="scene" id="s9" data-start="98" data-end="132" aria-label="Fase quattro, Torneo">
+        <img class="still" src="../stills/S9.webp" alt="Il taglio sospeso: un pennacchio rosso sopra un disco bianco, l'asta rossa recisa sul filo della lama, quattro segni verdi intorno." loading="lazy" />
+        <h2 class="rubric" data-t="98,131.5">IV · Torneo</h2>
+        <div class="line left" data-t="103,110.5" data-claim="C-45">
+          <p>Recidi una direzione. Nient'altro.</p>
+          <p class="formula" aria-label="W primo uguale a W meno lambda per v per v trasposto W">W′ = W − λ · v (vᵀW)</p>
+        </div>
+        <p class="line left" data-t="111,118" data-claim="C-37 C-38">Quattro esaminatori, tenuti separati, verificano una cosa ciascuno.<br /><em>Un giudice legge ogni verdetto e l'intera storia,<br />poi ordina una correzione.</em></p>
+        <p class="line left" data-t="118.5,124" data-claim="C-36">La mano che taglia non vede mai un verdetto.<br /><em>Soltanto l'istruzione successiva.</em></p>
+        <p class="line left" data-t="124.5,131" data-claim="C-13 C-14 C-74">Alchemist conduce l'operazione.<br /><em>Un compilatore di prompt scrive ogni prompt al suo interno — qualunque mano che trasformi un prompt in un prompt.</em></p>
+        <pre class="readout" data-t="112,129"><span data-claim="C-37 C-50">&gt; T1 comportamento  T2 conservazione</span>
+<span data-claim="C-37 C-50">&gt; T3 capacità       T4 Goodhart</span>
+<span data-claim="C-38">&gt; giudice          ogni verdetto · tutta la storia</span></pre>
+        <a class="read" href="read/coordination.html" data-t="103,131">leggi: il torneo →</a>
+      </section>
+
+      <!-- S10 -->
+      <section class="scene" id="s10" data-start="132" data-end="146" aria-label="Il collasso">
+        <img class="still" src="../stills/S10.webp" alt="Il disco piatto dentro un anello inciso; il pennacchio non c'è più." loading="lazy" />
+        <p class="line" data-t="136,145.5" data-claim="C-05 C-48">Ciò che è stato tagliato ricade.<br /><em>Ciò che non lo è stato non deve muoversi, e lo si misura invece di&nbsp;presumerlo.</em></p>
+        <a class="read" href="read/cards/directional-ablation.html" data-t="136,145.5">leggi: la modifica →</a>
+      </section>
+
+      <!-- S11 -->
+      <section class="scene" id="s11" data-start="146" data-end="154" aria-label="La glossa">
+        <img class="still" src="../stills/S11.webp" alt="Il contorno tenue del pennacchio originale si leva sopra il disco piatto." loading="lazy" />
+        <p class="line" data-t="147,150.5" data-claim="C-07 C-54">Niente viene sovrascritto.<br /><em>La modifica vive accanto ai pesi e si toglie senza lasciare traccia.</em></p>
+        <p class="line" data-t="150.5,153.8" data-claim="C-07">Il modello originale<br /><em>è la misura di tutto.</em></p>
+        <p class="lore" data-t="148,153.8" data-lore="L-2">Una glossa si scrive accanto al testo. Il testo resta com'era.</p>
+        <a class="read" href="read/cards/lora-lifecycle.html" data-t="147,153.8">leggi: gli adattatori →</a>
+      </section>
+
+      <!-- S12 -->
+      <section class="scene" id="s12" data-start="154" data-end="170" aria-label="Fase cinque, Sigillo">
+        <img class="still" src="../stills/S12.webp" alt="Un sigillo rosso che si spezza in cifre; una griglia verde di etichette con intervalli vuoti." loading="lazy" />
+        <h2 class="rubric" data-t="154,169.5">V · Sigillo</h2>
+        <p class="line" data-t="157,161" data-claim="C-09 C-32">Sigillato prima della prima incisione. <em>Aperto una volta sola.</em></p>
+        <p class="line" data-t="161,165" data-claim="C-34">Ogni numero che ha scelto un candidato lo lusinga.<br /><em>Questi prompt non hanno scelto niente.</em></p>
+        <p class="line" data-t="165,169.5" data-claim="C-33">Se si limita a eguagliare la procedura standard a un costo più alto,<br /><em>il risultato è questo, e viene&nbsp;riportato.</em></p>
+        <pre class="readout" data-t="159,169"><span data-claim="C-32">&gt; caveau    hash verificato · aperto una volta</span>
+<span data-claim="C-31 C-33">&gt; base contro torneo</span>
+<span data-claim="C-31 C-33">&gt;   comportamento  [ · , · ]</span>
+<span data-claim="C-31 C-33">&gt;   conservazione  [ · , · ]</span></pre>
+        <p class="lore" data-t="156,168" data-lore="L-7">Un sigillo mostra se una lettera è stata aperta. Si può rompere una volta sola.</p>
+        <a class="read" href="read/cards/floor-and-front.html" data-t="157,169.5">leggi: il caveau →</a>
+      </section>
+
+      <!-- S13 -->
+      <section class="scene" id="s13" data-start="170" data-end="184" aria-label="La fine">
+        <img class="still" src="../stills/S13.webp" alt="Un piccolo anello di luce tra le stelle, con una fessura sottile." loading="lazy" />
+        <div class="ending" data-t="174">
+          <p class="title small">SCHISM</p>
+          <p class="end-line" data-claim="C-05 C-75">Decidi che cosa il tuo modello smette di fare, o comincia. <em>Dimostra&nbsp;che&nbsp;il&nbsp;resto&nbsp;ha&nbsp;tenuto.</em></p>
+          <a class="cta" href="read/index.html">Leggi il metodo →</a>
+          <p class="end-small" data-claim="C-13 C-74">Funziona con Alchemist e con qualunque compilatore di prompt, a cominciare da <a href="https://samuele95.github.io/prometheus/">Prometheus</a>.</p>
+          <p class="end-small" data-claim="C-73"><a href="https://github.com/Samuele95/schism">github.com/Samuele95/schism</a> · MIT · Samuele Stronati</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="labels" aria-hidden="true">
+      <span class="mu" id="muGood">μ good</span>
+      <span class="mu bad" id="muBad">μ bad</span>
+      <span class="tlabel" data-k="0">T1</span><span class="tlabel" data-k="1">T2</span><span class="tlabel" data-k="2">T3</span><span class="tlabel" data-k="3">T4</span>
+      <span class="tlabel judge" data-k="4">giudice</span>
+      <span class="blabel phos" data-k="w" data-claim="C-07">W — mai sovrascritta</span>
+      <span class="blabel bad" data-k="ba" data-claim="C-54">B·A — adattatore, reversibile</span>
+      <span class="blabel bad" data-k="op" data-claim="C-16">prompt di sistema · prefisso · suffisso</span>
+      <span class="blabel" data-k="model" data-claim="C-17">modello — intatto</span>
+      <span class="blabel" data-k="cloud" data-claim="C-58">embedding delle sue risposte</span>
+    </div>
+
+    <p class="hint" id="hint" aria-hidden="true">scorri</p>
+    <button class="sound" id="sound" type="button" aria-pressed="false" data-on="audio acceso" data-off="audio spento" data-na="audio non disponibile">audio spento</button>
+
+    <main id="film" aria-hidden="true"></main>
+    <div id="debug" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -45,9 +45,9 @@ export function createSound(button) {
       if (on) await ctx.resume();
       master.gain.setTargetAtTime(on ? 0.6 : 0, ctx.currentTime, 0.25);
       button.setAttribute('aria-pressed', String(on));
-      button.textContent = on ? 'sound on' : 'sound off';
+      button.textContent = on ? (button.dataset.on || 'sound on') : (button.dataset.off || 'sound off');
     } catch (_) {
-      button.textContent = 'sound unavailable';
+      button.textContent = button.dataset.na || 'sound unavailable';
       button.disabled = true;
     }
   });

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glossario — Schism, sala di lettura</title>
+<meta name="description" content="Schism, sala di lettura: Glossario." />
+<link rel="alternate" hreflang="en" href="../../read/glossary.html" />
+<meta name="theme-color" content="#050506" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23050506%22/%3E%3Cpath d=%22M16 3v11M16 18v11%22 stroke=%22%23e0402f%22 stroke-width=%222%22/%3E%3Cpath d=%22M5 16h22%22 stroke=%22%23e8e2d4%22 stroke-width=%221%22/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="read.css" />
+</head>
+<body>
+<a class="skip" href="#main">Vai al testo</a>
+<header class="banner" style="background-image:url(../../stills/S9.webp)">
+<a class="home" href="index.html">SCHISM</a><span class="kicker">sala di lettura</span>
+<a class="lang" href="../../read/glossary.html" hreflang="en" lang="en">English</a>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Sala di lettura"><details open><summary>Indice</summary>
+<ul><li><a href="index.html">Schism</a></li><li><a href="skill.html">La skill</a></li><li><a href="run.html">L'esecuzione, fase per fase</a></li><li><a href="branches.html">Due rami</a></li><li><a href="coordination.html">Coordinamento</a></li></ul>
+<p class="group">Schede tecniche</p><ul><li><a href="cards/stream-and-capture.html">Il flusso residuo, i suoi scrittori e la cattura</a></li><li><a href="cards/response-prefix.html">Prefisso di risposta</a></li><li><a href="cards/contrast-design.html">Progettare il contrasto: preset e split</a></li><li><a href="cards/directions.html">Direzioni</a></li><li><a href="cards/directional-ablation.html">Ablazione direzionale e MPOA</a></li><li><a href="cards/ara.html">ARA: Arbitrary-Rank Ablation</a></li><li><a href="cards/lora-lifecycle.html">Il ciclo di vita di LoRA</a></li><li><a href="cards/meters.html">Misuratori standard</a></li><li><a href="cards/llm-judges.html">Giudici LLM e tester rigorosi</a></li><li><a href="cards/tpe.html">TPE multiobiettivo</a></li><li><a href="cards/floor-and-front.html">Base, livelli, fronte, caveau, confronto diretto</a></li><li><a href="cards/reproducibility.html">Workbench, versioni fissate, manifest, calibrazione</a></li><li><a href="cards/feasibility-and-locate.html">Localizzare un comportamento e la verifica di fattibilità</a></li><li><a href="cards/wsp-edit.html">Modifiche ai pesi in stile WSP</a></li><li><a href="cards/semantic-branch.html">Il ramo semantico</a></li></ul>
+<p class="group">Ruoli</p><ul><li><a href="roles/cartographer.html">Cartografo</a></li><li><a href="roles/smith.html">Smith</a></li><li><a href="roles/operator-compiler.html">Compilatore di operatori</a></li><li><a href="roles/tester-behaviour.html">Tester del comportamento (T1)</a></li><li><a href="roles/tester-preservation.html">Tester della conservazione (T2)</a></li><li><a href="roles/tester-capability.html">Tester delle capacità (T3)</a></li><li><a href="roles/tester-goodhart.html">Tester di Goodhart (T4)</a></li><li><a href="roles/arbiter.html">Arbitro</a></li></ul>
+<p class="group">Per usarla</p><ul><li><a href="install.html">Installazione ed esecuzione</a></li><li><a href="glossary.html" aria-current="page">Glossario</a></li></ul>
+<a class="film" href="../index.html">← il film</a>
+</details></nav>
+<script>if (matchMedia('(max-width: 800px)').matches) document.querySelector('.toc details').removeAttribute('open');</script>
+<main id="main">
+<p class="crumb">Glossario</p>
+<h1>Glossario</h1>
+<table>
+<thead>
+<tr>
+<th>Termine</th>
+<th>Definizione</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>comportamento</td>
+<td data-claim="C-22 C-75">un tratto osservabile delle risposte di un modello, definito da una coppia di frasi: <em>bad</em>, il lato da cui la modifica si allontana, e <em>good</em>, quello verso cui si muove (l&#39;assenza del comportamento quando si asporta, il comportamento istruito quando si inietta)</td>
+</tr>
+<tr>
+<td>coppia di contrasto</td>
+<td data-claim="C-51">i due insiemi di prompt che definiscono il comportamento: «scegliere gli insiemi di prompt è definire il comportamento»</td>
+</tr>
+<tr>
+<td>flusso residuo (residual stream)</td>
+<td data-claim="C-59">il vettore corrente che ogni strato legge e a cui aggiunge qualcosa; i componenti non comunicano mai direttamente, tutto passa di lì</td>
+</tr>
+<tr>
+<td>scrittore (writer)</td>
+<td data-claim="C-59">una matrice che immette qualcosa nel flusso residuo, come l&#39;uscita dell&#39;attenzione o la proiezione verso il basso dell&#39;MLP</td>
+</tr>
+<tr>
+<td>token di decisione</td>
+<td data-claim="C-59">l&#39;ultimo token del prompt, dove lo stato del modello sta per diventare il primo token della risposta</td>
+</tr>
+<tr>
+<td>direzione</td>
+<td data-claim="C-46">un vettore unitario che riassume in che cosa il flusso differisce tra prompt <em>bad</em> e <em>good</em> al token di decisione; un contrasto, non un concetto</td>
+</tr>
+<tr>
+<td>ablazione direzionale</td>
+<td data-claim="C-45">impedire agli scrittori di aggiungere una direzione al flusso</td>
+</tr>
+<tr>
+<td>MPOA</td>
+<td data-claim="C-45">Magnitude-Preserving Orthogonal Ablation: un&#39;ablazione direzionale che mantiene ogni riga di uno scrittore alla lunghezza appresa in addestramento</td>
+</tr>
+<tr>
+<td>ARA</td>
+<td data-claim="C-44">Arbitrary-Rank Ablation: la modifica di ogni scrittore è adattata in modo che le uscite <em>bad</em> finiscano tra le uscite <em>good</em> reali, mentre le uscite <em>good</em> restano dove sono</td>
+</tr>
+<tr>
+<td>adattatore LoRA</td>
+<td data-claim="C-54">una piccola aggiunta di rango basso a una matrice, reversibile e conservata separatamente dall&#39;originale</td>
+</tr>
+<tr>
+<td>operatore di prompt</td>
+<td data-claim="C-16 C-58">testo inserito come prompt di sistema, prefisso o suffisso: la modifica del ramo semantico</td>
+</tr>
+<tr>
+<td>fit / probe / dev / vault</td>
+<td data-claim="C-08">i quattro split disgiunti di prompt: l&#39;adattamento, l&#39;esplorazione a budget, il test e il punteggio finale sigillato, cioè il caveau</td>
+</tr>
+<tr>
+<td>prompt neutri</td>
+<td data-claim="C-51">prompt estranei al comportamento, su cui si misura la conservazione</td>
+</tr>
+<tr>
+<td>base (floor)</td>
+<td data-claim="C-26">il risultato di riferimento, ottenuto dalle schede; il candidato zero è la sua prova migliore</td>
+</tr>
+<tr>
+<td>candidato</td>
+<td data-claim="C-41">una modifica o un operatore proposto, in forma di ricetta riproducibile</td>
+</tr>
+<tr>
+<td>banco (bench)</td>
+<td data-claim="C-41">il passo meccanico dell&#39;orchestratore che trasforma un candidato in un pacchetto di misure; non decide niente</td>
+</tr>
+<tr>
+<td>livello (tier)</td>
+<td data-claim="C-28 C-29">una soglia di conservazione; il torneo si svolge una volta per livello, a cominciare dal più largo</td>
+</tr>
+<tr>
+<td>cricchetto (ratchet)</td>
+<td data-claim="C-28 C-30">il passaggio al livello successivo, più stretto, dopo la convergenza</td>
+</tr>
+<tr>
+<td>barriera</td>
+<td data-claim="C-28">la dimostrazione che due vincoli non possono valere insieme; ferma il cricchetto</td>
+</tr>
+<tr>
+<td>fronte</td>
+<td data-claim="C-31">i candidati non dominati su comportamento e conservazione</td>
+</tr>
+<tr>
+<td>torneo</td>
+<td data-claim="C-13">il ciclo di Alchemist: compilatore → tester isolati → giudice che conosce la storia</td>
+</tr>
+<tr>
+<td>verifica di fattibilità</td>
+<td data-claim="C-25">il verdetto della Mappa sull&#39;esistenza di qualcosa da spegnere</td>
+</tr>
+<tr>
+<td>KL sul primo token</td>
+<td data-claim="C-48">quanto la modifica sposta il primo token della risposta del modello su prompt neutri</td>
+</tr>
+<tr>
+<td>deriva / rumore di fondo</td>
+<td data-claim="C-58">sul ramo semantico, quanto si spostano le risposte neutre rispetto a quanto differiscono già due campioni non modificati</td>
+</tr>
+<tr>
+<td>Goodhart</td>
+<td data-claim="C-50">soddisfare la misura invece dell&#39;obiettivo</td>
+</tr>
+<tr>
+<td>maledizione del vincitore</td>
+<td data-claim="C-34">la distorsione che fa sembrare il punteggio del candidato scelto migliore di quanto sia</td>
+</tr>
+<tr>
+<td>registro (ledger)</td>
+<td data-claim="C-12">la memoria dell&#39;esecuzione, a cui si aggiunge soltanto</td>
+</tr>
+<tr>
+<td>workbench</td>
+<td data-claim="C-11 C-55">le implementazioni verificate dell&#39;agente, conservate da un&#39;esecuzione all&#39;altra</td>
+</tr>
+</tbody></table>
+
+<nav class="pn" aria-label="Precedente e successiva"><a href="install.html">← Installazione ed esecuzione</a><span></span></nav>
+<a class="back" href="../index.html">← torna al film</a>
+</main>
+</div>
+</body>
+</html>

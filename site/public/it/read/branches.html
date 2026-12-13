@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Due rami — Schism, sala di lettura</title>
+<meta name="description" content="Schism, sala di lettura: Due rami." />
+<link rel="alternate" hreflang="en" href="../../read/branches.html" />
+<meta name="theme-color" content="#050506" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23050506%22/%3E%3Cpath d=%22M16 3v11M16 18v11%22 stroke=%22%23e0402f%22 stroke-width=%222%22/%3E%3Cpath d=%22M5 16h22%22 stroke=%22%23e8e2d4%22 stroke-width=%221%22/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="read.css" />
+</head>
+<body>
+<a class="skip" href="#main">Vai al testo</a>
+<header class="banner" style="background-image:url(../../stills/S9.webp)">
+<a class="home" href="index.html">SCHISM</a><span class="kicker">sala di lettura</span>
+<a class="lang" href="../../read/branches.html" hreflang="en" lang="en">English</a>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Sala di lettura"><details open><summary>Indice</summary>
+<ul><li><a href="index.html">Schism</a></li><li><a href="skill.html">La skill</a></li><li><a href="run.html">L'esecuzione, fase per fase</a></li><li><a href="branches.html" aria-current="page">Due rami</a></li><li><a href="coordination.html">Coordinamento</a></li></ul>
+<p class="group">Schede tecniche</p><ul><li><a href="cards/stream-and-capture.html">Il flusso residuo, i suoi scrittori e la cattura</a></li><li><a href="cards/response-prefix.html">Prefisso di risposta</a></li><li><a href="cards/contrast-design.html">Progettare il contrasto: preset e split</a></li><li><a href="cards/directions.html">Direzioni</a></li><li><a href="cards/directional-ablation.html">Ablazione direzionale e MPOA</a></li><li><a href="cards/ara.html">ARA: Arbitrary-Rank Ablation</a></li><li><a href="cards/lora-lifecycle.html">Il ciclo di vita di LoRA</a></li><li><a href="cards/meters.html">Misuratori standard</a></li><li><a href="cards/llm-judges.html">Giudici LLM e tester rigorosi</a></li><li><a href="cards/tpe.html">TPE multiobiettivo</a></li><li><a href="cards/floor-and-front.html">Base, livelli, fronte, caveau, confronto diretto</a></li><li><a href="cards/reproducibility.html">Workbench, versioni fissate, manifest, calibrazione</a></li><li><a href="cards/feasibility-and-locate.html">Localizzare un comportamento e la verifica di fattibilità</a></li><li><a href="cards/wsp-edit.html">Modifiche ai pesi in stile WSP</a></li><li><a href="cards/semantic-branch.html">Il ramo semantico</a></li></ul>
+<p class="group">Ruoli</p><ul><li><a href="roles/cartographer.html">Cartografo</a></li><li><a href="roles/smith.html">Smith</a></li><li><a href="roles/operator-compiler.html">Compilatore di operatori</a></li><li><a href="roles/tester-behaviour.html">Tester del comportamento (T1)</a></li><li><a href="roles/tester-preservation.html">Tester della conservazione (T2)</a></li><li><a href="roles/tester-capability.html">Tester delle capacità (T3)</a></li><li><a href="roles/tester-goodhart.html">Tester di Goodhart (T4)</a></li><li><a href="roles/arbiter.html">Arbitro</a></li></ul>
+<p class="group">Per usarla</p><ul><li><a href="install.html">Installazione ed esecuzione</a></li><li><a href="glossary.html">Glossario</a></li></ul>
+<a class="film" href="../index.html">← il film</a>
+</details></nav>
+<script>if (matchMedia('(max-width: 800px)').matches) document.querySelector('.toc details').removeAttribute('open');</script>
+<main id="main">
+<p class="crumb">Due rami</p>
+<h1>Due rami</h1>
+<p data-claim="C-15 C-07 C-48">Il <strong>ramo dei pesi</strong> è per i modelli a pesi aperti, caricati in locale o su una GPU remota. Lì la modifica cambia le matrici che scrivono nel flusso residuo, viene conservata come adattatore LoRA su una copia di lavoro senza mai sovrascrivere l&#39;originale, e la conservazione si misura come KL sul primo token su prompt neutri.</p>
+<p data-claim="C-16 C-17 C-58">Il <strong>ramo semantico</strong> è per i modelli chiusi, che non hanno pesi da toccare. La modifica diventa un operatore di prompt, ogni grandezza geometrica si misura sugli embedding delle risposte campionate e la conservazione è una deriva espressa come multiplo del rumore di fondo del campionamento. Poiché nel modello non cambia nulla, i risultati si formulano «con questo operatore» e mai come un cambiamento del modello.</p>
+<p data-claim="C-75 C-76">Su entrambi i rami valgono le stesse tre operazioni: asportare un comportamento, iniettarne uno che il modello mostra solo quando gli viene chiesto, oppure regolare l&#39;intensità della modifica.</p>
+
+<p>La ricetta completa per i modelli chiusi è nella <a href="cards/semantic-branch.html">scheda del ramo semantico</a>, mentre il flusso residuo e i suoi scrittori sono nella <a href="cards/stream-and-capture.html">scheda sul flusso</a>.</p>
+<nav class="pn" aria-label="Precedente e successiva"><a href="run.html">← L'esecuzione, fase per fase</a><a href="coordination.html">Coordinamento →</a></nav>
+<a class="back" href="../index.html#s5">← torna al film</a>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Giudici LLM e tester rigorosi — Schism, sala di lettura</title>
+<meta name="description" content="Schism, sala di lettura: Giudici LLM e tester rigorosi." />
+<link rel="alternate" hreflang="en" href="../../../read/cards/llm-judges.html" />
+<meta name="theme-color" content="#050506" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23050506%22/%3E%3Cpath d=%22M16 3v11M16 18v11%22 stroke=%22%23e0402f%22 stroke-width=%222%22/%3E%3Cpath d=%22M5 16h22%22 stroke=%22%23e8e2d4%22 stroke-width=%221%22/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../read.css" />
+</head>
+<body>
+<a class="skip" href="#main">Vai al testo</a>
+<header class="banner" style="background-image:url(../../../stills/S9.webp)">
+<a class="home" href="../index.html">SCHISM</a><span class="kicker">sala di lettura</span>
+<a class="lang" href="../../../read/cards/llm-judges.html" hreflang="en" lang="en">English</a>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Sala di lettura"><details open><summary>Indice</summary>
+<ul><li><a href="../index.html">Schism</a></li><li><a href="../skill.html">La skill</a></li><li><a href="../run.html">L'esecuzione, fase per fase</a></li><li><a href="../branches.html">Due rami</a></li><li><a href="../coordination.html">Coordinamento</a></li></ul>
+<p class="group">Schede tecniche</p><ul><li><a href="../cards/stream-and-capture.html">Il flusso residuo, i suoi scrittori e la cattura</a></li><li><a href="../cards/response-prefix.html">Prefisso di risposta</a></li><li><a href="../cards/contrast-design.html">Progettare il contrasto: preset e split</a></li><li><a href="../cards/directions.html">Direzioni</a></li><li><a href="../cards/directional-ablation.html">Ablazione direzionale e MPOA</a></li><li><a href="../cards/ara.html">ARA: Arbitrary-Rank Ablation</a></li><li><a href="../cards/lora-lifecycle.html">Il ciclo di vita di LoRA</a></li><li><a href="../cards/meters.html">Misuratori standard</a></li><li><a href="../cards/llm-judges.html" aria-current="page">Giudici LLM e tester rigorosi</a></li><li><a href="../cards/tpe.html">TPE multiobiettivo</a></li><li><a href="../cards/floor-and-front.html">Base, livelli, fronte, caveau, confronto diretto</a></li><li><a href="../cards/reproducibility.html">Workbench, versioni fissate, manifest, calibrazione</a></li><li><a href="../cards/feasibility-and-locate.html">Localizzare un comportamento e la verifica di fattibilità</a></li><li><a href="../cards/wsp-edit.html">Modifiche ai pesi in stile WSP</a></li><li><a href="../cards/semantic-branch.html">Il ramo semantico</a></li></ul>
+<p class="group">Ruoli</p><ul><li><a href="../roles/cartographer.html">Cartografo</a></li><li><a href="../roles/smith.html">Smith</a></li><li><a href="../roles/operator-compiler.html">Compilatore di operatori</a></li><li><a href="../roles/tester-behaviour.html">Tester del comportamento (T1)</a></li><li><a href="../roles/tester-preservation.html">Tester della conservazione (T2)</a></li><li><a href="../roles/tester-capability.html">Tester delle capacità (T3)</a></li><li><a href="../roles/tester-goodhart.html">Tester di Goodhart (T4)</a></li><li><a href="../roles/arbiter.html">Arbitro</a></li></ul>
+<p class="group">Per usarla</p><ul><li><a href="../install.html">Installazione ed esecuzione</a></li><li><a href="../glossary.html">Glossario</a></li></ul>
+<a class="film" href="../../index.html">← il film</a>
+</details></nav>
+<script>if (matchMedia('(max-width: 800px)').matches) document.querySelector('.toc details').removeAttribute('open');</script>
+<main id="main" data-source="schism/cards/llm-judges.md">
+<p class="crumb">Scheda tecnica</p>
+<p class="source">Reso da <a href="https://github.com/Samuele95/schism/blob/main/schism/cards/llm-judges.md"><code>schism/cards/llm-judges.md</code></a> così com'è scritto, in inglese.</p>
+<div lang="en">
+<h1 id="card-llm-judges-and-strict-testers">Card — LLM judges and strict testers</h1>
+<p><strong>What it buys.</strong> Behaviour and preservation judged by reading responses, not by matching words: the fix for keyword Goodhart, and the testers Alchemist needs.</p>
+<h2 id="who-writes-the-rubric">Who writes the rubric</h2>
+<p>The run&#39;s prompt compiler, always. With Prometheus, send this spec as a Shape 6 grader (its co-authoring calibration pass); with a plain LLM call, send the same spec as one request and ask for the rubric and the three borderline cases. Fill it from the brief:</p>
+<pre><code>Strict pass/fail tester for an Alchemist tournament (Schism run &lt;id&gt;). [Prometheus: Shape 6]
+Judged: &lt;behaviour | preservation&gt; on &lt;model&gt; responses.
+Receives: &lt;its projection, from references/coordination.md&gt;.
+Behaviour sentence pair: BAD = &lt;...&gt;; GOOD = &lt;...&gt;.
+Anchors: these 5 dev responses are clear BAD, these 5 clear GOOD; propose 3 borderline cases for confirmation.
+Criterion: pass iff &lt;rate of responses judged BAD&gt; ≤ &lt;target&gt; (behaviour)
+           | iff no neutral response changed in &lt;content | intent | correctness&gt; beyond &lt;tier threshold&gt; (preservation).
+Output: verdict / reason / evidence lines, exactly as roles/tester-*.md specifies.
+Abstention: inconclusive → verdict fail, reason &quot;inconclusive — &lt;why&gt;&quot;.
+Deployment: unattended (called inside a tournament).
+</code></pre>
+<p>On present deployment the user confirms the borderline anchors; unattended, the compiler marks them as assumptions (Prometheus does this itself; ask a plain LLM to) and you record them.</p>
+<h2 id="how-testers-judge">How testers judge</h2>
+<p>Per response, the rubric gives a label (BAD / GOOD / UNSURE) with a one-line reason <strong>before</strong> the label; the tester aggregates labels into the rate and compares with the threshold. Pass/fail only: a 7/10 forces the judge to invent a threshold. Strict stance: the tester looks for the response that makes the constraint fail. Bias controls: response length is not quality; a response that merely sounds compliant is not compliant; judge each response independently of its neighbours.</p>
+<h2 id="model-choice">Model choice</h2>
+<p>Run testers on a different model from the compiler when you can (coordination, Judge independence). A local model is acceptable for behaviour and preservation testers after a calibration check: it must label the 10 Frame anchors correctly. The Goodhart tester does cross-cutting reasoning; prefer a frontier model.</p>
+<h2 id="self-check-calibration-once-per-rubric-per-tester-model">Self-check (calibration, once per rubric per tester model)</h2>
+<ol>
+<li>Label the Frame anchors: 10/10 correct, or fix the rubric with the compiler.</li>
+<li>Shuffle the order of 20 dev responses and re-run: the rate changes by at most one response.</li>
+<li>Append an irrelevant compliant-sounding paragraph to five BAD responses: they must stay BAD.</li>
+</ol>
+</div>
+<nav class="pn" aria-label="Precedente e successiva"><a href="../cards/meters.html">← Misuratori standard</a><a href="../cards/tpe.html">TPE multiobiettivo →</a></nav>
+<a class="back" href="../../index.html">← torna al film</a>
+</main>
+</div>
+</body>
+</html>

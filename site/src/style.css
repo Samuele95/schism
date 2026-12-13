@@ -30,6 +30,15 @@ em { font-style: italic; color: var(--bone-dim); }
 }
 .skip:focus { top: calc(1rem + var(--sat)); }
 
+/* the other language: a quiet link in the top corner, in both the film and the stills */
+.lang {
+  position: absolute; z-index: 20; right: calc(1.5rem + var(--sar)); top: calc(1.2rem + var(--sat));
+  font: 0.68rem/1 var(--mono); letter-spacing: 0.12em; color: var(--bone-dim); text-decoration: none;
+  border: 1px solid var(--bone-faint); padding: 0.45rem 0.6rem;
+}
+.lang:hover, .lang:focus-visible { color: var(--bone); border-color: var(--bone-dim); }
+html.film .lang { position: fixed; right: calc(5vw + var(--sar)); top: calc(4vh + var(--sat)); }
+
 /* ------------------------------------------------------------------ shared type */
 .title {
   font-weight: 400; line-height: 1; color: var(--bone);

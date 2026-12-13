@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://samuele95.github.io/schism/"><b>Watch the film</b></a> &nbsp;·&nbsp;
   <a href="https://samuele95.github.io/schism/read/">Read the method</a> &nbsp;·&nbsp;
+  <a href="https://samuele95.github.io/schism/it/" hreflang="it">Versione italiana</a> &nbsp;·&nbsp;
   <a href="USAGE.md">Install and run</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a>
 </p>

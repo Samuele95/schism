@@ -43,6 +43,8 @@ a:hover, a:focus-visible { text-decoration-color: var(--bone); }
 .banner > * { position: relative; }
 .home { font-size: 1.6rem; letter-spacing: 0.32em; text-decoration: none; }
 .kicker { font: 0.72rem/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--bone-dim); padding-bottom: 0.4rem; }
+.banner .lang { position: relative; z-index: 1; margin-left: auto; align-self: flex-start; margin-top: 1.2rem; font: 0.68rem/1 var(--mono); letter-spacing: 0.12em; color: var(--bone-dim); text-decoration: none; border: 1px solid rgba(232, 226, 212, 0.25); padding: 0.45rem 0.6rem; }
+.banner .lang:hover, .banner .lang:focus-visible { color: var(--bone); }
 
 .layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); padding: 2.5rem clamp(1.2rem, 5vw, 4rem) 5rem; max-width: 84rem; }
 .toc { font: 0.78rem/1.55 var(--mono); position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow: auto; }

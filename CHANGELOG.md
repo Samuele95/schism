@@ -2,6 +2,12 @@
 
 All notable changes to Schism are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **An Italian edition of the website** at `/it/`: the film with its copy translated, and a reading room whose own pages are translated from `site/content/brief.it.md` while the package files are rendered in English, as written. A language link sits in the corner of every page.
+
 ## [0.1.0] — 2026-11-17
 
 The first public release. The method is complete and has passed its design audit, but it has not yet been run on a real model: it is ready for a first calibration run, and the empirical test plan in `delivery/EMPIRICAL-TEST.md` says how to find out whether it works.

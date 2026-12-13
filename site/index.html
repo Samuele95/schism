@@ -10,6 +10,8 @@
     <meta property="og:description" content="Inject, tune or ablate one behaviour of a language model, in its weights and its representations. Prove the rest held." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="stills/S9.webp" />
+    <link rel="alternate" hreflang="en" href="https://samuele95.github.io/schism/" />
+    <link rel="alternate" hreflang="it" href="https://samuele95.github.io/schism/it/" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23050506%22/%3E%3Cpath d=%22M16 3v11M16 18v11%22 stroke=%22%23e0402f%22 stroke-width=%222%22/%3E%3Cpath d=%22M5 16h22%22 stroke=%22%23e8e2d4%22 stroke-width=%221%22/%3E%3C/svg%3E" />
   </head>
   <body>
@@ -20,6 +22,7 @@
     </nav>
 
     <a class="skip" href="read/index.html">Skip the film — read the method</a>
+    <a class="lang" href="it/index.html" hreflang="it" lang="it">Italiano</a>
 
     <div id="scenes">
       <!-- S1 -->
@@ -179,7 +182,7 @@
     </div>
 
     <p class="hint" id="hint" aria-hidden="true">scroll</p>
-    <button class="sound" id="sound" type="button" aria-pressed="false">sound off</button>
+    <button class="sound" id="sound" type="button" aria-pressed="false" data-on="sound on" data-off="sound off" data-na="sound unavailable">sound off</button>
 
     <main id="film" aria-hidden="true"></main>
     <div id="debug" hidden></div>

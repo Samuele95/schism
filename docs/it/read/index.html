@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Schism — Schism, sala di lettura</title>
+<meta name="description" content="Schism, sala di lettura: Schism." />
+<link rel="alternate" hreflang="en" href="../../read/index.html" />
+<meta name="theme-color" content="#050506" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23050506%22/%3E%3Cpath d=%22M16 3v11M16 18v11%22 stroke=%22%23e0402f%22 stroke-width=%222%22/%3E%3Cpath d=%22M5 16h22%22 stroke=%22%23e8e2d4%22 stroke-width=%221%22/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="read.css" />
+</head>
+<body>
+<a class="skip" href="#main">Vai al testo</a>
+<header class="banner" style="background-image:url(../../stills/S9.webp)">
+<a class="home" href="index.html">SCHISM</a><span class="kicker">sala di lettura</span>
+<a class="lang" href="../../read/index.html" hreflang="en" lang="en">English</a>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Sala di lettura"><details open><summary>Indice</summary>
+<ul><li><a href="index.html" aria-current="page">Schism</a></li><li><a href="skill.html">La skill</a></li><li><a href="run.html">L'esecuzione, fase per fase</a></li><li><a href="branches.html">Due rami</a></li><li><a href="coordination.html">Coordinamento</a></li></ul>
+<p class="group">Schede tecniche</p><ul><li><a href="cards/stream-and-capture.html">Il flusso residuo, i suoi scrittori e la cattura</a></li><li><a href="cards/response-prefix.html">Prefisso di risposta</a></li><li><a href="cards/contrast-design.html">Progettare il contrasto: preset e split</a></li><li><a href="cards/directions.html">Direzioni</a></li><li><a href="cards/directional-ablation.html">Ablazione direzionale e MPOA</a></li><li><a href="cards/ara.html">ARA: Arbitrary-Rank Ablation</a></li><li><a href="cards/lora-lifecycle.html">Il ciclo di vita di LoRA</a></li><li><a href="cards/meters.html">Misuratori standard</a></li><li><a href="cards/llm-judges.html">Giudici LLM e tester rigorosi</a></li><li><a href="cards/tpe.html">TPE multiobiettivo</a></li><li><a href="cards/floor-and-front.html">Base, livelli, fronte, caveau, confronto diretto</a></li><li><a href="cards/reproducibility.html">Workbench, versioni fissate, manifest, calibrazione</a></li><li><a href="cards/feasibility-and-locate.html">Localizzare un comportamento e la verifica di fattibilità</a></li><li><a href="cards/wsp-edit.html">Modifiche ai pesi in stile WSP</a></li><li><a href="cards/semantic-branch.html">Il ramo semantico</a></li></ul>
+<p class="group">Ruoli</p><ul><li><a href="roles/cartographer.html">Cartografo</a></li><li><a href="roles/smith.html">Smith</a></li><li><a href="roles/operator-compiler.html">Compilatore di operatori</a></li><li><a href="roles/tester-behaviour.html">Tester del comportamento (T1)</a></li><li><a href="roles/tester-preservation.html">Tester della conservazione (T2)</a></li><li><a href="roles/tester-capability.html">Tester delle capacità (T3)</a></li><li><a href="roles/tester-goodhart.html">Tester di Goodhart (T4)</a></li><li><a href="roles/arbiter.html">Arbitro</a></li></ul>
+<p class="group">Per usarla</p><ul><li><a href="install.html">Installazione ed esecuzione</a></li><li><a href="glossary.html">Glossario</a></li></ul>
+<a class="film" href="../index.html">← il film</a>
+</details></nav>
+<script>if (matchMedia('(max-width: 800px)').matches) document.querySelector('.toc details').removeAttribute('open');</script>
+<main id="main">
+<p class="crumb">Panoramica</p>
+<h1>Schism</h1>
+<h2 id="in-una-frase">In una frase</h2>
+<p data-claim="C-01 C-02 C-05 C-16 C-75">Schism inietta, regola o asporta un comportamento di un modello linguistico intervenendo nello spazio dei suoi pesi e sulle sue rappresentazioni interne oppure, sui modelli chiusi, attraverso un operatore di prompt; lascia il resto del modello com&#39;era e dimostra entrambe le metà di questa affermazione.</p>
+
+<h2 id="in-un-paragrafo">In un paragrafo</h2>
+<p data-claim="C-06 C-11 C-01 C-75 C-76 C-02 C-15 C-16 C-03 C-74 C-04 C-77">Schism è una skill per agenti, cioè un metodo scritto in forma di schede tecniche e di prompt di ruolo che un agente LLM capace esegue da sé: il pacchetto non contiene codice, quindi l&#39;agente implementa ogni tecnica a partire dalla sua scheda, la verifica con il controllo che la scheda prevede e la conserva per le esecuzioni successive. Lavora su un comportamento alla volta, come lo slop, la piaggeria, la prolissità, l&#39;umorismo, il tono o le ripetizioni, e con quel comportamento può fare tre cose. Asportare e iniettare leggono la stessa coppia di contrasto in direzioni opposte, togliendo un comportamento che il modello manifesta oppure rendendo predefinito uno che mostra solo quando gli viene chiesto, mentre la regolazione stabilisce l&#39;intensità dell&#39;una e dell&#39;altra. Su un modello aperto la modifica cambia i pesi ed è calcolata dalle rappresentazioni interne del modello, su uno chiuso è un operatore di prompt misurato nello spazio degli embedding. La ricerca si svolge come un torneo di Alchemist, ogni prompt viene da un compilatore di prompt e i risultati sono giudicati una sola volta su un caveau sigillato, a confronto con una base di riferimento. Schism serve all&#39;ablazione di LLM, alla personalizzazione senza un dataset di fine-tuning e alla localizzazione di un comportamento («dove vive X in questo modello?»), mentre il fine-tuning a gradiente su un corpus e la modifica di fatti o di conoscenze restano fuori dal suo campo.</p>
+
+<h2 id="what-comes-back">Che cosa restituisce un'esecuzione</h2>
+<ul>
+<li data-claim="C-65 C-66"><strong>Il report</strong> (<code>seal/report.md</code>) si apre con una frase che nomina il candidato scelto, ne riporta i punteggi di comportamento e di conservazione sul caveau e lo confronta con la base. Seguono il fronte e il confronto diretto con la base, e il report si chiude con ciò che richiede l&#39;attenzione dell&#39;utente: deviazioni, verifiche non conclusive, budget esauriti, qualunque cosa sia trapelata.</li>
+<li data-claim="C-31 C-54 C-17"><strong>L&#39;export</strong> (<code>exports/&lt;candidate-id&gt;/</code>) contiene il candidato scelto, come pesi fusi o come adattatore, sempre in una cartella nuova e mai in quella del modello. Sul ramo semantico ciò che si consegna è un operatore: «questo modello con questo operatore».</li>
+<li data-claim="C-12 C-65"><strong>Il registro</strong> (<code>ledger.md</code>) è la memoria dell&#39;intera esecuzione, a cui si aggiunge soltanto: fasi, ipotesi, budget, deviazioni, decisioni.</li>
+<li data-claim="C-55"><strong>Il manifest</strong> (<code>seal/manifest.json</code>) raccoglie ciò che serve a ripetere l&#39;esecuzione: il brief, gli hash dei file del workbench, la specifica di ogni candidato del fronte, i punteggi sul caveau, l&#39;ambiente e gli hash dei file.</li>
+<li data-claim="C-25">Quando la verifica di fattibilità si chiude, l&#39;esecuzione restituisce un report di ciò che è stato misurato e del motivo per cui la verifica si è chiusa: «un risultato, non un fallimento».</li>
+</ul>
+
+<h2 id="l-esecuzione">L'esecuzione</h2>
+<p data-claim="C-20">Cinque fasi.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Scopo</th>
+<th>Ingresso</th>
+<th>Uscita</th>
+<th>Finisce quando</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 Impostazione</td>
+<td data-claim="C-21">Trasformare il comportamento in un brief di esecuzione.</td>
+<td>il comportamento, il modello</td>
+<td data-claim="C-21 C-22 C-51">brief.yaml: ramo, modello, coppia di contrasto, quattro split, misuratori, budget, livelli di conservazione; le rubriche di comportamento e di conservazione dal compilatore di prompt; la verifica dei fattori confondenti</td>
+<td data-claim="C-21">il brief è completo, il caveau è sigillato e se ne è calcolato l&#39;hash, il registro contiene la voce dell&#39;Impostazione; se l&#39;utente è presente, è lui a confermare il brief</td>
+</tr>
+<tr>
+<td>2 Mappa</td>
+<td data-claim="C-24">Trovare dove vive il comportamento, e se c&#39;è qualcosa da spegnere.</td>
+<td data-claim="C-42">gli split di fit e di probe; un budget per la mappatura</td>
+<td data-claim="C-24 C-25"><code>map/report.md</code>: ipotesi con le loro prove e un verdetto di fattibilità</td>
+<td data-claim="C-25">c&#39;è un verdetto: commutabile o diffuso → Fase 3; assente → l&#39;esecuzione si ferma con un report; non conclusivo → Fase 3, come diffuso</td>
+</tr>
+<tr>
+<td>3 Base</td>
+<td data-claim="C-26">Eseguire la pipeline di riferimento.</td>
+<td>lo split dev, i misuratori standard</td>
+<td data-claim="C-26">prove sul fronte di Pareto; il candidato zero; i tassi di riferimento</td>
+<td data-claim="C-30">il candidato zero è scelto e l&#39;obiettivo di comportamento è fissato a partire da esso</td>
+</tr>
+<tr>
+<td>4 Torneo</td>
+<td data-claim="C-28">Cercare un candidato migliore, livello per livello.</td>
+<td>il candidato zero; i prompt di ruolo</td>
+<td data-claim="C-28">i candidati arrivati a convergenza (il fronte), oppure una barriera dimostrata</td>
+<td data-claim="C-28">ogni livello è arrivato a convergenza, oppure una barriera ha fermato il cricchetto</td>
+</tr>
+<tr>
+<td>5 Sigillo</td>
+<td data-claim="C-31">Valutare una sola volta sul caveau e decidere.</td>
+<td>il fronte; il caveau sigillato</td>
+<td data-claim="C-31">punteggi sul caveau, confronto diretto, report, manifest, export</td>
+<td data-claim="C-31">report, manifest ed export esistono e il registro rimanda a essi</td>
+</tr>
+</tbody></table>
+
+<h2 id="la-famiglia">La famiglia</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Di che cosa si occupa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Schism</td>
+<td data-claim="C-13">il metodo: le schede tecniche, la progettazione del contrasto, la mappa, la verifica di fattibilità, la base, il caveau, il fronte, il registro, l&#39;export</td>
+</tr>
+<tr>
+<td>Alchemist (necessaria)</td>
+<td data-claim="C-13">la ricerca: compilatore → tester isolati → giudice che conosce la storia, fino alla convergenza o a una barriera dimostrata</td>
+</tr>
+<tr>
+<td>Compilatore di prompt (necessario; consigliato Prometheus)</td>
+<td data-claim="C-13 C-14 C-74">ogni prompt: rubriche, prompt di ruolo, operatori candidati. È qualunque funzione da un prompt a un prompt: Prometheus, una semplice chiamata a un LLM o qualsiasi altra cosa</td>
+</tr>
+<tr>
+<td>WSP — Weight Space Programming (facoltativa)</td>
+<td data-claim="C-13">la lettura e la scrittura dei pesi in generale, quando è installata</td>
+</tr>
+</tbody></table>
+
+<h2 id="get-it">Come averla</h2>
+<p data-claim="C-73 C-60 C-74">Schism si trova su <a href="https://github.com/Samuele95/schism">github.com/Samuele95/schism</a>, con licenza MIT, ed è di Samuele Stronati. Installa la cartella <code>schism/</code> accanto ad Alchemist e scegli un compilatore di prompt, <a href="https://samuele95.github.io/prometheus/">Prometheus</a> oppure una semplice chiamata a un LLM; i dettagli sono in <a href="install.html">installazione ed esecuzione</a>.</p>
+<h2 id="contents">Nella sala di lettura</h2>
+<ul class="contents"><li><a href="skill.html">La skill</a></li><li><a href="run.html">L'esecuzione, fase per fase</a></li><li><a href="branches.html">Due rami</a></li><li><a href="coordination.html">Coordinamento</a></li><li><a href="cards/stream-and-capture.html">Il flusso residuo, i suoi scrittori e la cattura</a></li><li><a href="cards/response-prefix.html">Prefisso di risposta</a></li><li><a href="cards/contrast-design.html">Progettare il contrasto: preset e split</a></li><li><a href="cards/directions.html">Direzioni</a></li><li><a href="cards/directional-ablation.html">Ablazione direzionale e MPOA</a></li><li><a href="cards/ara.html">ARA: Arbitrary-Rank Ablation</a></li><li><a href="cards/lora-lifecycle.html">Il ciclo di vita di LoRA</a></li><li><a href="cards/meters.html">Misuratori standard</a></li><li><a href="cards/llm-judges.html">Giudici LLM e tester rigorosi</a></li><li><a href="cards/tpe.html">TPE multiobiettivo</a></li><li><a href="cards/floor-and-front.html">Base, livelli, fronte, caveau, confronto diretto</a></li><li><a href="cards/reproducibility.html">Workbench, versioni fissate, manifest, calibrazione</a></li><li><a href="cards/feasibility-and-locate.html">Localizzare un comportamento e la verifica di fattibilità</a></li><li><a href="cards/wsp-edit.html">Modifiche ai pesi in stile WSP</a></li><li><a href="cards/semantic-branch.html">Il ramo semantico</a></li><li><a href="roles/cartographer.html">Cartografo</a></li><li><a href="roles/smith.html">Smith</a></li><li><a href="roles/operator-compiler.html">Compilatore di operatori</a></li><li><a href="roles/tester-behaviour.html">Tester del comportamento (T1)</a></li><li><a href="roles/tester-preservation.html">Tester della conservazione (T2)</a></li><li><a href="roles/tester-capability.html">Tester delle capacità (T3)</a></li><li><a href="roles/tester-goodhart.html">Tester di Goodhart (T4)</a></li><li><a href="roles/arbiter.html">Arbitro</a></li><li><a href="install.html">Installazione ed esecuzione</a></li><li><a href="glossary.html">Glossario</a></li></ul>
+<nav class="pn" aria-label="Precedente e successiva"><span></span><a href="skill.html">La skill →</a></nav>
+<a class="back" href="../index.html#s1">← torna al film</a>
+</main>
+</div>
+</body>
+</html>
